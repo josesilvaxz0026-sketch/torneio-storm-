@@ -1,0 +1,6 @@
+{
+  "name": "Torneio Storm — Inscrições Trios do Clã",
+  "description": "Formulário oficial de inscrição para o Torneio Storm em formato Trio (8 times exclusivos do clã) com contagem automática de vagas e confirmação direta via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

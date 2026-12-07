@@ -1,0 +1,9 @@
+{
+  "sequence": 0,
+  "teams": [],
+  "adminAuth": {
+    "salt": "e31a2d0c2b1aed736d1a5017d90e02cc",
+    "hash": "1ecc9f61c4325aee19ab347e72aa9354773ed5b2042ae3c481ca5ca68e464a610b3f54889a314c82e6c72328da8f31ae0f6199fb26f36e16175483b78d98428f",
+    "createdAt": "2026-12-07T17:20:37.841Z"
+  }
+}
