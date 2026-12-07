@@ -9,7 +9,6 @@ import {
 } from './components/RegistrationForm';
 import { ConfirmationView } from './components/ConfirmationView';
 import { RegisteredTeamsBoard } from './components/RegisteredTeamsBoard';
-import { OrganizerDrawer } from './components/OrganizerDrawer';
 import {
   MAX_TEAMS,
   ORGANIZER_WHATSAPP_DISPLAY,
@@ -30,8 +29,6 @@ export default function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [confirmation, setConfirmation] =
     useState<RegistrationConfirmation | null>(null);
-  const [organizerOpen, setOrganizerOpen] = useState(false);
-  const [adminToken, setAdminToken] = useState<string | null>(null);
 
   const applyPayload = useCallback((payload: TournamentPayload) => {
     setTeams(payload.teams || []);
@@ -55,24 +52,14 @@ export default function App() {
   useEffect(() => {
     fetchTournament();
 
-    const eventSource = new EventSource('/api/events');
-    eventSource.onmessage = (event) => {
-      try {
-        const parsed = JSON.parse(event.data);
-        if (parsed?.data) {
-          applyPayload(parsed.data);
-          setLoading(false);
-          setLoadError(null);
-        }
-      } catch {
-        // ignore malformed keepalive/event payloads
-      }
-    };
-
+    const interval = window.setInterval(fetchTournament, 15000);
+    const onFocus = () => { fetchTournament(); };
+    window.addEventListener('focus', onFocus);
     return () => {
-      eventSource.close();
+      window.clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
     };
-  }, [fetchTournament, applyPayload]);
+  }, [fetchTournament]);
 
   const handleRegistrationSuccess = (nextConfirmation: RegistrationConfirmation) => {
     setConfirmation(nextConfirmation);
@@ -84,10 +71,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0B0E14] text-slate-100">
-      <TopBar
-        onOpenAdmin={() => setOrganizerOpen(true)}
-        adminUnlocked={Boolean(adminToken)}
-      />
+      <TopBar />
 
       <main>
         <HeroSection stats={stats} loading={loading} />
@@ -166,13 +150,6 @@ export default function App() {
         </div>
       </footer>
 
-      <OrganizerDrawer
-        open={organizerOpen}
-        onClose={() => setOrganizerOpen(false)}
-        onTeamsChanged={fetchTournament}
-        adminToken={adminToken}
-        onTokenChange={setAdminToken}
-      />
     </div>
   );
 }
